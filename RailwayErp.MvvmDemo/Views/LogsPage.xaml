@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RailwayErp.MvvmDemo.Views.LogsPage"
+             Title="Журнал подій (Логи)">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="10">
+        <HorizontalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="Рівень:" VerticalOptions="Center" />
+            <Picker x:Name="LevelPicker" SelectedIndexChanged="OnFilterChanged" WidthRequest="140">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>ALL</x:String>
+                        <x:String>DBG</x:String>
+                        <x:String>INF</x:String>
+                        <x:String>WRN</x:String>
+                        <x:String>ERR</x:String>
+                        <x:String>FTL</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+            <Button Text="Оновити" Clicked="OnRefreshClicked" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="FilePathLabel" Grid.Row="1" FontSize="11" TextColor="Gray" />
+
+        <CollectionView x:Name="LogsCollection" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="8" Margin="0,3" BorderColor="LightGray">
+                        <Label Text="{Binding .}" FontSize="12" FontFamily="Consolas" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
