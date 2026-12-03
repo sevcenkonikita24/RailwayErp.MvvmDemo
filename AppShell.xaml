@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:RailwayErp.MvvmDemo.Views"
+       x:Class="RailwayErp.MvvmDemo.AppShell">
+    <TabBar>
+        <ShellContent Title="Акти огляду" ContentTemplate="{DataTemplate views:InspectionsListPage}" Route="InspectionsListPage" />
+        <ShellContent Title="Новий акт" ContentTemplate="{DataTemplate views:CreateInspectionPage}" Route="CreateInspectionPage" />
+        <ShellContent Title="Карта оглядів" ContentTemplate="{DataTemplate views:InspectionsMapPage}" Route="InspectionsMapPage" />
+    </TabBar>
+</Shell>

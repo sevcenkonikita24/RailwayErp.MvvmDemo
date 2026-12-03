@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RailwayErp.MvvmDemo.Views.InspectionDetailsPage"
+             Title="Деталі акта огляду">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="12">
+            <Label Text="{Binding Inspection.WagonNumber, StringFormat='Вагон №{0}'}" FontSize="22" FontAttributes="Bold" />
+            <Label Text="{Binding Inspection.InspectionDate, StringFormat='Дата огляду: {0:dd.MM.yyyy HH:mm}'}" TextColor="Gray" />
+            <Label Text="{Binding Inspection.DefectDescription}" FontSize="16" />
+            <Label Text="{Binding LocationSummary}" FontAttributes="Bold" TextColor="Teal" />
+
+            <Image Source="{Binding Inspection.PhotoPath}" IsVisible="{Binding HasPhoto}" HeightRequest="220" Aspect="AspectFit" />
+
+            <Button Text="Відкрити координати на карті" Command="{Binding OpenInExternalMapCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

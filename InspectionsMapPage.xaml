@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             xmlns:models="clr-namespace:RailwayErp.MvvmDemo.Models"
+             x:Class="RailwayErp.MvvmDemo.Views.InspectionsMapPage"
+             Title="Карта актів огляду">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="12" RowSpacing="10">
+        <Label Grid.Row="0" Text="Розташування зафіксованих актів огляду вагонів" FontAttributes="Bold" FontSize="16" />
+
+        <!-- 5. Вбудована карта для Android / iOS з прив'язкою ItemsSource -->
+        <maps:Map Grid.Row="1"
+                  ItemsSource="{Binding InspectionPins}"
+                  IsShowingUser="True"
+                  IsVisible="{Binding IsMobileMapSupported}">
+            <maps:Map.ItemTemplate>
+                <DataTemplate x:DataType="models:InspectionPinItem">
+                    <maps:Pin Location="{Binding Location}"
+                              Label="{Binding WagonNumber}"
+                              Address="{Binding Description}" />
+                </DataTemplate>
+            </maps:Map.ItemTemplate>
+        </maps:Map>
+
+        <!-- 5. Альтернатива для Windows: вибір акта та відкриття у зовнішньому застосунку карт -->
+        <VerticalStackLayout Grid.Row="1" IsVisible="{Binding IsWindowsPlatform}" Spacing="8">
+            <Label Text="Елемент Map не підтримується на Windows. Оберіть акт огляду для відкриття у зовнішній карті:"
+                   TextColor="Gray" />
+            <CollectionView ItemsSource="{Binding InspectionPins}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedPin}"
+                            HeightRequest="300">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:InspectionPinItem">
+                        <Frame Padding="10" Margin="0,4">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding WagonNumber}" FontAttributes="Bold" />
+                                <Label Text="{Binding Description}" />
+                                <Label Text="{Binding Location.Latitude, StringFormat='Lat: {0:F5}'}" FontSize="12" TextColor="Teal" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        <Button Grid.Row="2"
+                Text="Відкрити обраний акт у зовнішньому застосунку карт"
+                Command="{Binding OpenSelectedInExternalMapCommand}" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RailwayErp.MvvmDemo.Views.CreateInspectionPage"
+             Title="Новий акт огляду вагона">
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="12">
+            <Label Text="Фіксація дефекту вагона" FontSize="20" FontAttributes="Bold" />
+
+            <Entry Placeholder="Номер вагона (напр. 24589120)" Text="{Binding WagonNumber}" />
+            <Editor Placeholder="Опис виявленого дефекту" HeightRequest="90" Text="{Binding DefectDescription}" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Зробити фото (Камера)" Command="{Binding TakePhotoCommand}" />
+                <Button Text="Обрати з галереї" Command="{Binding PickPhotoCommand}" BackgroundColor="SlateGray" TextColor="White" />
+            </HorizontalStackLayout>
+
+            <Image Source="{Binding PhotoPath}" IsVisible="{Binding HasPhoto}" HeightRequest="180" Aspect="AspectFit" />
+
+            <Button Text="Визначити поточну геолокацію" Command="{Binding GetLocationCommand}" BackgroundColor="Teal" TextColor="White" />
+            <Label Text="{Binding CoordinatesText}" FontAttributes="Bold" />
+
+            <Label Text="{Binding StatusMessage}" TextColor="DarkBlue" FontSize="13" />
+
+            <Button Text="Зберегти акт огляду" Command="{Binding SaveInspectionCommand}" BackgroundColor="DarkGreen" TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

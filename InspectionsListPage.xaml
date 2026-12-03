@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Name="ListRoot"
+             x:Class="RailwayErp.MvvmDemo.Views.InspectionsListPage"
+             Title="Акти огляду вагонів">
+    <VerticalStackLayout Padding="16" Spacing="10">
+        <Frame Padding="10" BackgroundColor="#EEF2FF" BorderColor="#C7D2FE">
+            <Label Text="{Binding NetworkStatusBanner}" FontAttributes="Bold" TextColor="#1E3A8A" />
+        </Frame>
+
+        <Label Text="Підказка: струсіть пристрій (Shake), щоб швидко повідомити про інцидент."
+               FontSize="12" TextColor="Gray" />
+
+        <Button Text="Терміновий інцидент" Command="{Binding OpenNewIncidentCommand}" BackgroundColor="DarkOrange" TextColor="White" />
+
+        <CollectionView ItemsSource="{Binding Inspections}" HeightRequest="420">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="12" Margin="0,5">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding WagonNumber, StringFormat='Вагон №{0}'}" FontAttributes="Bold" FontSize="16" />
+                            <Label Grid.Row="1" Grid.Column="0" Text="{Binding DefectDescription}" />
+                            <Label Grid.Row="2" Grid.Column="0" Text="{Binding InspectionDate, StringFormat='{0:dd.MM.yyyy HH:mm}'}" FontSize="12" TextColor="Gray" />
+                            <Button Grid.RowSpan="3" Grid.Column="1" Text="Деталі" VerticalOptions="Center"
+                                    Command="{Binding Source={x:Reference ListRoot}, Path=BindingContext.OpenDetailsCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
