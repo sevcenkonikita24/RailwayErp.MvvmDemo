@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [ main, lab8 ]
+  pull_request:
+
+jobs:
+  test-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore dependencies
+        run: dotnet restore RailwayErp.Core.Tests/RailwayErp.Core.Tests.csproj
+      - name: Run unit & integration tests with coverage
+        run: dotnet test RailwayErp.Core.Tests/RailwayErp.Core.Tests.csproj --configuration Release --collect:"XPlat Code Coverage" --results-directory ./TestResults
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: '**/coverage.cobertura.xml'
+
+  build-android:
+    runs-on: windows-latest
+    needs: test-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install MAUI workload
+        run: dotnet workload install maui
+      - name: Build Android Release
+        run: dotnet build RailwayErp.App/RailwayErp.App.csproj -f net8.0-android -c Release

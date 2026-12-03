@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:RailwayErp.App.Views"
+       x:Class="RailwayErp.App.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+    <ShellContent Title="Вхід" ContentTemplate="{DataTemplate views:LoginPage}" Route="LoginPage" />
+    <ShellContent Title="Маршрути" ContentTemplate="{DataTemplate views:TrainRouteListPage}" Route="RoutesPage" />
+</Shell>
