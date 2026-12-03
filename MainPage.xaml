@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Name="RootPage"
+             x:Class="RailwayErp.MvvmDemo.MainPage"
+             Title="RailwayErp — Керування маршрутами">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Frame Padding="10" BackgroundColor="#EEF2FF" BorderColor="#C7D2FE">
+                <Label Text="{Binding CurrentUserBanner}" FontAttributes="Bold" TextColor="#1E3A8A" />
+            </Frame>
+
+            <!-- 3. Кнопка видима лише для ролі Administrator -->
+            <Button Text="Керування користувачами (Тільки Адміністратор)"
+                    Command="{Binding ManageUsersCommand}"
+                    IsVisible="{Binding IsAdminPanelVisible}"
+                    BackgroundColor="DarkGreen"
+                    TextColor="White" />
+
+            <Label Text="Додати новий маршрут" FontSize="16" FontAttributes="Bold" />
+            <Entry Placeholder="Номер поїзда (напр. 081К)" Text="{Binding NewNumber}" />
+            <Entry Placeholder="Напрямок (напр. Київ — Ужгород)" Text="{Binding NewDirection}" />
+            <Button Text="Зберегти маршрут" Command="{Binding AddRouteCommand}" />
+
+            <Label Text="Список маршрутів (кнопка Видалити перевіряє роль у команді):" FontSize="15" FontAttributes="Bold" />
+            <CollectionView ItemsSource="{Binding Routes}" HeightRequest="220">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="0,4">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Label Grid.Column="0" Text="{Binding Number}" FontAttributes="Bold" VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Direction}" VerticalOptions="Center" />
+                                <!-- 4. Критична дія з перевіркою ролі в DeleteRouteCommand -->
+                                <Button Grid.Column="2"
+                                        Text="Видалити"
+                                        BackgroundColor="Crimson"
+                                        TextColor="White"
+                                        Command="{Binding Source={x:Reference RootPage}, Path=BindingContext.DeleteRouteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button Text="Вийти з облікового запису (Logout)"
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="Gray"
+                    TextColor="White" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

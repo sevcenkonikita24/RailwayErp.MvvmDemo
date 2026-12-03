@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RailwayErp.MvvmDemo.Views.LoginPage"
+             Title="Автентифікація — RailwayErp">
+    <VerticalStackLayout Padding="24" Spacing="14" VerticalOptions="Center">
+        <Label Text="RailwayErp — Вхід у систему" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" />
+        <Label Text="Тестові облікові записи:&#10;• Адміністратор: admin / admin123&#10;• Диспетчер: dispatcher / disp123"
+               FontSize="12" TextColor="Gray" />
+
+        <Entry Placeholder="Логін" Text="{Binding Login}" />
+        <Entry Placeholder="Пароль" IsPassword="True" Text="{Binding Password}" />
+
+        <Label Text="{Binding ErrorMessage}" TextColor="Crimson" IsVisible="{Binding HasError}" />
+
+        <Button Text="Увійти" Command="{Binding LoginCommand}" />
+        <Button Text="Увійти за біометрією (Відбиток / Face ID)"
+                Command="{Binding LoginBiometricCommand}"
+                IsVisible="{Binding CanUseBiometrics}"
+                BackgroundColor="DarkSlateBlue"
+                TextColor="White" />
+    </VerticalStackLayout>
+</ContentPage>
